@@ -1,1 +1,1 @@
-# Addis Bet Propertie
+# Addis Bet Properties
