@@ -2,7 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-  Design tokens (colors, fonts, spacing) will be added here in Phase 2
-  once the Addis Bet design system is defined from the reference image.
-*/
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-navy font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-navy;
+  }
+
+  ::selection {
+    @apply bg-gold/20 text-navy;
+  }
+}
+
+@layer components {
+  /* Section padding rhythm: generous, tighter on mobile. */
+  .section {
+    @apply py-16 md:py-24 px-6 md:px-10 lg:px-16;
+  }
+
+  .section-alt {
+    @apply bg-beige;
+  }
+
+  .eyebrow {
+    @apply text-gold text-xs md:text-sm font-semibold tracking-[0.15em] uppercase;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-btn px-6 py-3 text-sm font-medium transition-colors duration-300 ease-smooth;
+  }
+
+  .btn-primary {
+    @apply btn bg-gold text-white hover:bg-gold-dark;
+  }
+
+  .btn-secondary {
+    @apply btn bg-transparent text-navy border border-navy/20 hover:border-gold hover:text-gold;
+  }
+
+  .card {
+    @apply bg-cream border border-line rounded-card shadow-soft overflow-hidden transition-shadow duration-300 ease-smooth hover:shadow-soft-lg;
+  }
+
+  .img-zoom {
+    @apply overflow-hidden;
+  }
+
+  .img-zoom img {
+    @apply transition-transform duration-500 ease-smooth;
+  }
+
+  .img-zoom:hover img {
+    @apply scale-105;
+  }
+}
