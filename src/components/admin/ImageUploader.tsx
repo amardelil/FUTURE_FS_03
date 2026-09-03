@@ -41,13 +41,13 @@ export function ImageUploader({
           data: { publicUrl },
         } = supabase.storage.from("property-images").getPublicUrl(path);
 
-        const { error: insertError } = await supabase
-          .from("property_images")
-          .insert({
-            property_id: propertyId,
-            image_url: publicUrl,
-            sort_order: nextOrder,
-          });
+      const { error: insertError } = await supabase
+  .from("property_images")
+  .insert({
+    property_id: propertyId,
+    url: publicUrl,           // ← Changed from image_url to url
+    display_order: nextOrder, // ← Changed from sort_order to display_order
+  });
         if (insertError) throw insertError;
         nextOrder += 1;
       }
@@ -102,7 +102,7 @@ export function ImageUploader({
     const [a, b] = [
       supabase
         .from("property_images")
-        .update({ sort_order: swapWith.sort_order })
+.update({ sort_order: image.sort_order })
         .eq("id", image.id),
       supabase
         .from("property_images")
