@@ -1,2 +1,2 @@
 # Addis Bet Properties
-#amar
+#Amar
