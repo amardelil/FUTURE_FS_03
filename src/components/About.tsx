@@ -1,23 +1,13 @@
-"use client";
-
-import Image from "next/image";
-
 export function About() {
   return (
     <section id="about" className="section">
       <div className="max-w-content mx-auto grid md:grid-cols-2 gap-10 items-center">
-        {/* Image - left side */}
         <div className="relative h-72 md:h-[26rem] rounded-card overflow-hidden shadow-soft order-2 md:order-1">
-          <Image
-            src="/images/about-team.jpg"
-            alt="Addis Bet Properties team"
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
+          <div className="w-full h-full bg-beige flex items-center justify-center text-navy-light text-sm">
+            Addis Bet team / office photo
+          </div>
         </div>
 
-        {/* Text - right side */}
         <div className="order-1 md:order-2">
           <p className="eyebrow mb-2">About Addis Bet</p>
           <h2 className="text-3xl md:text-4xl font-medium mb-4">
