@@ -21,6 +21,18 @@
   ::selection {
     @apply bg-gold/20 text-navy;
   }
+
+  /* Visible, on-brand focus ring for keyboard navigation — buttons,
+     links, and form fields all rely on this instead of the browser
+     default outline. */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid theme("colors.gold.DEFAULT");
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
