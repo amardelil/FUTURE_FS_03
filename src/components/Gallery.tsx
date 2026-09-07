@@ -21,9 +21,9 @@ export function Gallery({
   if (sorted.length === 0) return null;
 
   const [feature, ...rest] = sorted;
-  const lightboxImages = sorted.map((img) => ({
+  const lightboxImages = sorted.map((img, i) => ({
     url: img.image_url,
-    alt: propertyName,
+    alt: `${propertyName} — photo ${i + 1}`,
   }));
 
   return (
@@ -37,7 +37,7 @@ export function Gallery({
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           <button
             onClick={() => setOpenIndex(0)}
-            className="img-zoom relative col-span-2 row-span-2 h-64 md:h-full rounded-card overflow-hidden"
+            className="img-zoom relative col-span-2 h-64 md:h-full md:row-span-2 rounded-card overflow-hidden"
           >
             <Image
               src={feature.image_url}
