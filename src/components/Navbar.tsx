@@ -47,6 +47,7 @@ export function Navbar() {
         <button
           className="lg:hidden text-navy"
           aria-label="Toggle menu"
+          aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
