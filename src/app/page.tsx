@@ -26,12 +26,12 @@ export default async function Home() {
     getSiteSettings(),
   ]);
 
-  // The homepage's deep-dive sections (features, gallery, lifestyle, floor
-  // plan, location, details) showcase one property — the featured one if
-  // set, otherwise the most recent published listing.
   const spotlight = featured ?? properties[0] ?? null;
+
+  // ✅ Filter images using 'url' (not 'image_url')
   const validImages =
-    spotlight?.property_images?.filter((img) => !!img.image_url) ?? [];
+    spotlight?.property_images?.filter((img) => !!img.url) ?? [];
+
   const lifestyleImage = validImages[1] ?? validImages[0] ?? null;
 
   return (
@@ -46,7 +46,7 @@ export default async function Home() {
         <>
           <Features features={spotlight.property_features} />
           <Gallery
-            images={spotlight.property_images}
+            images={validImages}          // ✅ pass filtered images
             propertyName={spotlight.name}
           />
           <Lifestyle image={lifestyleImage} propertyName={spotlight.name} />
