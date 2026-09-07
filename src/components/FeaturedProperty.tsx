@@ -19,19 +19,27 @@ export function FeaturedProperty({
 
         <div className="grid md:grid-cols-2 gap-8 items-center">
           <div className="relative h-72 md:h-96 rounded-card overflow-hidden shadow-soft">
-            {property.hero_image_url ? (
-              <Image
-                src={property.hero_image_url}
-                alt={property.name}
-                fill
-                className="object-cover"
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
-            ) : (
-              <div className="w-full h-full bg-beige flex items-center justify-center text-navy-light text-sm">
-                No photo yet
-              </div>
-            )}
+           {property.featured_image_url ? (
+  <Image
+    src={property.featured_image_url}
+    alt={property.name}
+    fill
+    className="object-cover"
+    sizes="(min-width: 768px) 50vw, 100vw"
+  />
+) : property.hero_image_url ? (
+  <Image
+    src={property.hero_image_url}
+    alt={property.name}
+    fill
+    className="object-cover"
+    sizes="(min-width: 768px) 50vw, 100vw"
+  />
+) : (
+  <div className="w-full h-full bg-beige flex items-center justify-center text-navy-light text-sm">
+    No photo yet
+  </div>
+)}
           </div>
 
           <div>

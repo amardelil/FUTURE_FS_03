@@ -7,19 +7,27 @@ export function PropertyCard({ property }: { property: PropertyWithRelations }) 
   return (
     <Link href={`/properties/${property.slug}`} className="card block group">
       <div className="img-zoom relative h-56">
-        {property.hero_image_url ? (
-          <Image
-            src={property.hero_image_url}
-            alt={property.name}
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          />
-        ) : (
-          <div className="w-full h-full bg-beige flex items-center justify-center text-navy-light text-sm">
-            No photo yet
-          </div>
-        )}
+      {property.card_image_url ? (
+  <Image
+    src={property.card_image_url}
+    alt={property.name}
+    fill
+    className="object-cover"
+    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+  />
+) : property.hero_image_url ? (
+  <Image
+    src={property.hero_image_url}
+    alt={property.name}
+    fill
+    className="object-cover"
+    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+  />
+) : (
+  <div className="w-full h-full bg-beige flex items-center justify-center text-navy-light text-sm">
+    No photo yet
+  </div>
+)}
         <span className="absolute top-3 left-3 bg-cream/90 text-xs font-medium px-2 py-1 rounded-btn text-navy">
           {property.status === "for-sale"
             ? "For Sale"

@@ -28,7 +28,6 @@ export default async function Home() {
 
   const spotlight = featured ?? properties[0] ?? null;
 
-  // ✅ Filter images using 'url' (not 'image_url')
   const validImages =
     spotlight?.property_images?.filter((img) => !!img.url) ?? [];
 
@@ -37,7 +36,7 @@ export default async function Home() {
   return (
     <>
       <Navbar />
-      <Hero property={spotlight} />
+      <Hero />  {/* ✅ No property prop */}
       <FeaturedProperty property={featured} />
       <PropertyGrid properties={properties} />
       <About />
@@ -46,7 +45,7 @@ export default async function Home() {
         <>
           <Features features={spotlight.property_features} />
           <Gallery
-            images={validImages}          // ✅ pass filtered images
+            images={validImages}
             propertyName={spotlight.name}
           />
           <Lifestyle image={lifestyleImage} propertyName={spotlight.name} />
