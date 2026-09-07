@@ -28,7 +28,7 @@ export function ImageUploader({
 
     try {
       let nextOrder =
-        images.reduce((max, img) => Math.max(max, img.sort_order), -1) + 1;
+        images.reduce((max, img) => Math.max(max, img.display_order), -1) + 1;
 
       for (const file of Array.from(files)) {
         const path = `${propertyId}/${Date.now()}-${file.name}`;
@@ -41,13 +41,13 @@ export function ImageUploader({
           data: { publicUrl },
         } = supabase.storage.from("property-images").getPublicUrl(path);
 
-      const { error: insertError } = await supabase
-  .from("property_images")
-  .insert({
-    property_id: propertyId,
-    url: publicUrl,           // ← Changed from image_url to url
-    display_order: nextOrder, // ← Changed from sort_order to display_order
-  });
+        const { error: insertError } = await supabase
+          .from("property_images")
+          .insert({
+            property_id: propertyId,
+            url: publicUrl,
+            display_order: nextOrder,
+          });
         if (insertError) throw insertError;
         nextOrder += 1;
       }
@@ -92,7 +92,7 @@ export function ImageUploader({
   }
 
   async function handleMove(image: PropertyImage, direction: -1 | 1) {
-    const sorted = [...images].sort((a, b) => a.sort_order - b.sort_order);
+    const sorted = [...images].sort((a, b) => a.display_order - b.display_order);
     const idx = sorted.findIndex((i) => i.id === image.id);
     const swapWith = sorted[idx + direction];
     if (!swapWith) return;
@@ -102,11 +102,11 @@ export function ImageUploader({
     const [a, b] = [
       supabase
         .from("property_images")
-.update({ sort_order: image.sort_order })
+        .update({ display_order: swapWith.display_order })
         .eq("id", image.id),
       supabase
         .from("property_images")
-        .update({ sort_order: image.sort_order })
+        .update({ display_order: image.display_order })
         .eq("id", swapWith.id),
     ];
     const [r1, r2] = await Promise.all([a, b]);
@@ -118,7 +118,7 @@ export function ImageUploader({
     router.refresh();
   }
 
-  const sortedImages = [...images].sort((a, b) => a.sort_order - b.sort_order);
+  const sortedImages = [...images].sort((a, b) => a.display_order - b.display_order);
 
   return (
     <div>
@@ -148,9 +148,9 @@ export function ImageUploader({
               className="border border-line rounded-card overflow-hidden bg-cream"
             >
               <div className="relative h-32 bg-beige">
-                {img.image_url ? (
+                {img.url ? (
                   <Image
-                    src={img.image_url}
+                    src={img.url}
                     alt=""
                     fill
                     className="object-cover"
@@ -161,7 +161,7 @@ export function ImageUploader({
                     Broken image (no URL)
                   </div>
                 )}
-                {heroImageUrl === img.image_url && (
+                {heroImageUrl === img.url && (
                   <span className="absolute top-1 left-1 bg-gold text-white text-[10px] px-2 py-0.5 rounded-btn">
                     Hero
                   </span>
@@ -170,7 +170,7 @@ export function ImageUploader({
               <div className="p-2 flex flex-col gap-1">
                 <button
                   disabled={busyId === img.id}
-                  onClick={() => handleSetHero(img.image_url)}
+                  onClick={() => handleSetHero(img.url)}
                   className="text-xs text-gold hover:text-gold-dark text-left"
                 >
                   Set as hero
