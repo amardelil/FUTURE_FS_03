@@ -19,9 +19,9 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen flex bg-warm-white">
+    <div className="min-h-screen flex flex-col md:flex-row bg-warm-white">
       <AdminSidebar userEmail={user.email ?? ""} />
-      <main className="flex-1 p-6 md:p-10">{children}</main>
+      <main className="flex-1 p-5 md:p-10">{children}</main>
     </div>
   );
 }
