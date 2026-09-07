@@ -26,6 +26,8 @@ type FormState = {
   longitude: string;
   is_featured: boolean;
   is_published: boolean;
+  featured_image_url: string;  // ✅ NEW
+  card_image_url: string;      // ✅ NEW
 };
 
 function toFormState(p?: Property | null): FormState {
@@ -49,6 +51,8 @@ function toFormState(p?: Property | null): FormState {
     longitude: p?.longitude?.toString() ?? "",
     is_featured: p?.is_featured ?? false,
     is_published: p?.is_published ?? false,
+    featured_image_url: p?.featured_image_url ?? "",  // ✅ NEW
+    card_image_url: p?.card_image_url ?? "",          // ✅ NEW
   };
 }
 
@@ -113,6 +117,8 @@ export function PropertyForm({
       longitude: numOrNull(form.longitude),
       is_featured: form.is_featured,
       is_published: form.is_published,
+      featured_image_url: form.featured_image_url.trim() || null,  // ✅ NEW
+      card_image_url: form.card_image_url.trim() || null,          // ✅ NEW
     };
 
     if (isEdit && property) {
@@ -159,40 +165,29 @@ export function PropertyForm({
             className="w-full border border-line rounded-btn px-3 py-2 text-sm focus:outline-none focus:border-gold"
           />
         </div>
-        {/* Separate Image Controls */}
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-  <div>
-    <label className="block text-sm font-medium mb-1">
-      Featured Property Image URL
-    </label>
-    <input
-      type="text"
-      name="featured_image_url"
-      defaultValue={property?.featured_image_url || ""}
-      placeholder="https://... or upload via photos"
-      className="w-full border border-line rounded-btn px-3 py-2"
-    />
-    <p className="text-xs text-navy-light mt-1">
-      This image appears in the <strong>Featured Property</strong> section.
-    </p>
-  </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Slug (URL)</label>
+          <input
+            value={form.slug}
+            onChange={(e) => {
+              update("slug", slugify(e.target.value));
+              setSlugTouched(true);
+            }}
+            className="w-full border border-line rounded-btn px-3 py-2 text-sm focus:outline-none focus:border-gold"
+          />
+        </div>
+      </fieldset>
 
-  <div>
-    <label className="block text-sm font-medium mb-1">
-      Card Thumbnail Image URL
-    </label>
-    <input
-      type="text"
-      name="card_image_url"
-      defaultValue={property?.card_image_url || ""}
-      placeholder="https://... or upload via photos"
-      className="w-full border border-line rounded-btn px-3 py-2"
-    />
-    <p className="text-xs text-navy-light mt-1">
-      This image appears on the <strong>Property Card</strong> in the grid.
-    </p>
-  </div>
-</div>
+      <div>
+        <label className="block text-sm font-medium mb-1">Description</label>
+        <textarea
+          value={form.description}
+          onChange={(e) => update("description", e.target.value)}
+          rows={3}
+          className="w-full border border-line rounded-btn px-3 py-2 text-sm focus:outline-none focus:border-gold"
+        />
+      </div>
+
       {/* Pricing & type */}
       <fieldset className="grid md:grid-cols-4 gap-4">
         <div>
@@ -309,6 +304,40 @@ export function PropertyForm({
         </div>
       </fieldset>
 
+      {/* Separate Image Controls */}
+      <fieldset className="grid md:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium mb-1">
+            Featured Property Image URL
+          </label>
+          <input
+            type="text"
+            value={form.featured_image_url}
+            onChange={(e) => update("featured_image_url", e.target.value)}
+            placeholder="https://... or upload via photos"
+            className="w-full border border-line rounded-btn px-3 py-2 text-sm focus:outline-none focus:border-gold"
+          />
+          <p className="text-xs text-navy-light mt-1">
+            This image appears in the <strong>Featured Property</strong> section.
+          </p>
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">
+            Card Thumbnail Image URL
+          </label>
+          <input
+            type="text"
+            value={form.card_image_url}
+            onChange={(e) => update("card_image_url", e.target.value)}
+            placeholder="https://... or upload via photos"
+            className="w-full border border-line rounded-btn px-3 py-2 text-sm focus:outline-none focus:border-gold"
+          />
+          <p className="text-xs text-navy-light mt-1">
+            This image appears on the <strong>Property Card</strong> in the grid.
+          </p>
+        </div>
+      </fieldset>
+
       {/* Flags */}
       <fieldset className="flex gap-6">
         <label className="flex items-center gap-2 text-sm">
@@ -317,7 +346,6 @@ export function PropertyForm({
             checked={form.is_published}
             onChange={(e) => update("is_published", e.target.checked)}
           />
-          
           Published (visible on the public site)
         </label>
         <label className="flex items-center gap-2 text-sm">
