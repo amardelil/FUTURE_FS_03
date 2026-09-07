@@ -15,14 +15,14 @@ export function Gallery({
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const sorted = [...images]
-    .filter((img) => !!img.image_url)
-    .sort((a, b) => a.sort_order - b.sort_order);
+    .filter((img) => !!img.url)
+    .sort((a, b) => a.display_order - b.display_order);
 
   if (sorted.length === 0) return null;
 
   const [feature, ...rest] = sorted;
   const lightboxImages = sorted.map((img, i) => ({
-    url: img.image_url,
+    url: img.url,
     alt: `${propertyName} — photo ${i + 1}`,
   }));
 
@@ -40,7 +40,7 @@ export function Gallery({
             className="img-zoom relative col-span-2 h-64 md:h-full md:row-span-2 rounded-card overflow-hidden"
           >
             <Image
-              src={feature.image_url}
+              src={feature.url}
               alt={propertyName}
               fill
               className="object-cover"
@@ -55,7 +55,7 @@ export function Gallery({
               className="img-zoom relative h-32 md:h-40 rounded-card overflow-hidden"
             >
               <Image
-                src={img.image_url}
+                src={img.url}
                 alt={propertyName}
                 fill
                 className="object-cover"
