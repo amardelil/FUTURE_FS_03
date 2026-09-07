@@ -2,7 +2,7 @@ export function FinalCTA() {
   return (
     <section className="relative py-24 px-6 text-center bg-navy text-white">
       <div className="max-w-content mx-auto">
-        <p className="eyebrow mb-3">Ready When You Are</p>
+        <p className="eyebrow !text-gold-light mb-3">Ready When You Are</p>
         <h2 className="font-display text-3xl md:text-5xl mb-6">
           Your Next Home in Addis Ababa Is Waiting
         </h2>
