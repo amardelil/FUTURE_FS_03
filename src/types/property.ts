@@ -41,8 +41,9 @@ export interface Property {
 export interface PropertyImage {
   id: string;
   property_id: string;
-  image_url: string;
-  sort_order: number;
+  url: string;
+  display_order: number;
+  caption: string | null;
   created_at: string;
 }
 
