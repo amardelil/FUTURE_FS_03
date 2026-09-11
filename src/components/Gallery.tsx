@@ -5,6 +5,10 @@ import Image from "next/image";
 import { Lightbox } from "@/components/Lightbox";
 import type { PropertyImage } from "@/types/property";
 
+// How many supporting photos to show alongside the feature image before
+// collapsing the rest into a "+N Photos" overlay.
+const MAX_SUPPORTING = 3;
+
 export function Gallery({
   images,
   propertyName,
@@ -15,14 +19,17 @@ export function Gallery({
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const sorted = [...images]
-    .filter((img) => !!img.url)
-    .sort((a, b) => a.display_order - b.display_order);
+    .filter((img) => !!img.image_url)
+    .sort((a, b) => a.sort_order - b.sort_order);
 
   if (sorted.length === 0) return null;
 
   const [feature, ...rest] = sorted;
+  const supporting = rest.slice(0, MAX_SUPPORTING);
+  const overflowCount = sorted.length - 1 - supporting.length;
+
   const lightboxImages = sorted.map((img, i) => ({
-    url: img.url,
+    url: img.image_url,
     alt: `${propertyName} — photo ${i + 1}`,
   }));
 
@@ -34,58 +41,106 @@ export function Gallery({
           A Closer Look
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-3 md:gap-4 md:h-[520px]">
+        {/* Desktop / tablet: feature image (~62%) + a vertical stack of
+            supporting images (~38%). The stack uses flex, not a grid, so
+            it always divides evenly across the available height whether
+            there's 1 supporting photo or 3 — no empty cells, ever. */}
+        <div className="hidden md:flex gap-4 h-[560px]">
           <button
             onClick={() => setOpenIndex(0)}
-            className="img-zoom relative col-span-2 h-64 md:h-full md:row-span-2 rounded-card overflow-hidden"
+            className="img-zoom relative w-[62%] h-full rounded-card overflow-hidden shrink-0"
           >
             <Image
-              src={feature.url}
+              src={feature.image_url}
               alt={propertyName}
               fill
               className="object-cover"
-              sizes="(min-width: 768px) 50vw, 100vw"
+              sizes="62vw"
+              priority
             />
           </button>
 
-          {rest.slice(0, 4).map((img, i) => {
-            const isLastVisible = i === 3;
-            const hiddenCount = sorted.length - 5; // feature + 4 shown
-            const showOverlay = isLastVisible && hiddenCount > 0;
-
-            return (
-              <button
-                key={img.id}
-                onClick={() => setOpenIndex(i + 1)}
-                className="img-zoom relative h-32 md:h-full rounded-card overflow-hidden"
-              >
-                <Image
-                  src={img.url}
-                  alt={propertyName}
-                  fill
-                  className="object-cover"
-                  sizes="25vw"
-                />
-                {showOverlay && (
-                  <span className="absolute inset-0 bg-black/50 flex items-center justify-center text-white text-sm md:text-base font-medium">
-                    +{hiddenCount} more
-                  </span>
-                )}
-              </button>
-            );
-          })}
+          {supporting.length > 0 && (
+            <div className="flex flex-col gap-4 flex-1 h-full min-w-0">
+              {supporting.map((img, i) => {
+                const isLastVisible = i === supporting.length - 1;
+                const showOverlay = isLastVisible && overflowCount > 0;
+                return (
+                  <button
+                    key={img.id}
+                    onClick={() => setOpenIndex(i + 1)}
+                    className="img-zoom relative flex-1 min-h-0 rounded-card overflow-hidden"
+                  >
+                    <Image
+                      src={img.image_url}
+                      alt={propertyName}
+                      fill
+                      className="object-cover"
+                      sizes="38vw"
+                    />
+                    {showOverlay && (
+                      <div className="absolute inset-0 bg-navy/60 flex items-center justify-center">
+                        <span className="text-white text-sm font-medium">
+                          +{overflowCount} Photo{overflowCount > 1 ? "s" : ""}
+                        </span>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        {sorted.length > 5 && (
-          <div className="text-center mt-6">
-            <button
-              onClick={() => setOpenIndex(4)}
-              className="btn-secondary"
-            >
-              See all {sorted.length} photos
-            </button>
-          </div>
-        )}
+        {/* Mobile: feature image full-width, supporting photos in an even
+            flex row beneath it — same "always divides evenly" logic, sized
+            by aspect ratio instead of a fixed container height. */}
+        <div className="flex md:hidden flex-col gap-3">
+          <button
+            onClick={() => setOpenIndex(0)}
+            className="img-zoom relative w-full aspect-[4/3] rounded-card overflow-hidden"
+          >
+            <Image
+              src={feature.image_url}
+              alt={propertyName}
+              fill
+              className="object-cover"
+              sizes="100vw"
+              priority
+            />
+          </button>
+
+          {supporting.length > 0 && (
+            <div className="flex gap-3">
+              {supporting.map((img, i) => {
+                const isLastVisible = i === supporting.length - 1;
+                const showOverlay = isLastVisible && overflowCount > 0;
+                return (
+                  <button
+                    key={img.id}
+                    onClick={() => setOpenIndex(i + 1)}
+                    className="img-zoom relative flex-1 aspect-square rounded-card overflow-hidden"
+                  >
+                    <Image
+                      src={img.image_url}
+                      alt={propertyName}
+                      fill
+                      className="object-cover"
+                      sizes="33vw"
+                    />
+                    {showOverlay && (
+                      <div className="absolute inset-0 bg-navy/60 flex items-center justify-center">
+                        <span className="text-white text-xs font-medium">
+                          +{overflowCount}
+                        </span>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
       {openIndex !== null && (
