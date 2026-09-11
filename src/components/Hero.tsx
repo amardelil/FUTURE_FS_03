@@ -6,7 +6,8 @@ export function Hero() {
       id="home"
       className="max-w-content mx-auto px-6 md:px-10 pt-10 md:pt-16 pb-16"
     >
-      <div className="grid md:grid-cols-2 gap-10 items-center">
+      {/* Option D: text = 40%, image = 60%; image is taller */}
+      <div className="grid md:grid-cols-[2fr_3fr] gap-10 items-center">
         {/* Left: Text */}
         <div className="animate-fade-in-up">
           <div className="inline-block bg-gold/10 text-gold text-xs font-medium px-3 py-1 rounded-btn mb-4">
@@ -47,14 +48,14 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right: Static Hero Image */}
-        <div className="relative h-72 md:h-[28rem] rounded-card overflow-hidden shadow-soft-lg">
+        {/* Right: Bigger hero image */}
+        <div className="relative h-80 md:h-[32rem] lg:h-[36rem] rounded-card overflow-hidden shadow-soft-lg">
           <Image
             src="/images/hero-background.jpg"
             alt="Addis Ababa luxury real estate"
             fill
             className="object-cover"
-            sizes="(min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 60vw, (min-width: 768px) 55vw, 100vw"
             priority
           />
         </div>
