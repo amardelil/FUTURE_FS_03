@@ -2,12 +2,8 @@ import Image from "next/image";
 
 export function Hero() {
   return (
-    <section
-      id="home"
-      className="max-w-content mx-auto px-6 md:px-10 pt-10 md:pt-16 pb-16"
-    >
-      {/* Option D: text = 40%, image = 60%; image is taller */}
-      <div className="grid md:grid-cols-[2fr_3fr] gap-10 items-center">
+    <section className="max-w-content mx-auto px-6 md:px-10 pt-8 md:pt-12 pb-16">
+      <div className="grid md:grid-cols-[2fr_3fr] gap-10 items-start">
         {/* Left: Text */}
         <div className="animate-fade-in-up">
           <div className="inline-block bg-gold/10 text-gold text-xs font-medium px-3 py-1 rounded-btn mb-4">
