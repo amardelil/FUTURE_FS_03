@@ -3,7 +3,8 @@ import Image from "next/image";
 export function Hero() {
   return (
     <section className="max-w-content mx-auto px-6 md:px-10 pt-8 md:pt-12 pb-16">
-      <div className="grid md:grid-cols-[2fr_3fr] gap-10 items-start">
+      {/* 50/50 equal split */}
+      <div className="grid md:grid-cols-2 gap-10 items-start">
         {/* Left: Text */}
         <div className="animate-fade-in-up">
           <div className="inline-block bg-gold/10 text-gold text-xs font-medium px-3 py-1 rounded-btn mb-4">
@@ -44,14 +45,14 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right: Bigger hero image */}
-        <div className="relative h-80 md:h-[32rem] lg:h-[36rem] rounded-card overflow-hidden shadow-soft-lg">
+        {/* Right: Equal-size hero image */}
+        <div className="relative h-80 md:h-[28rem] lg:h-[32rem] rounded-card overflow-hidden shadow-soft-lg">
           <Image
             src="/images/hero-background.jpg"
             alt="Addis Ababa luxury real estate"
             fill
             className="object-cover"
-            sizes="(min-width: 1024px) 60vw, (min-width: 768px) 55vw, 100vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             priority
           />
         </div>
