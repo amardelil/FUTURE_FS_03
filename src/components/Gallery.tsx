@@ -9,19 +9,40 @@ import type { PropertyImage } from "@/types/property";
 // collapsing the rest into a "+N Photos" overlay.
 const MAX_SUPPORTING = 3;
 
+// Fixed local fallback so the Gallery always has something to show,
+// independent of Supabase/spotlight/featuredProperty. Used whenever no
+// valid property images are passed in. Place these files at:
+//   public/images/gallery/gallery-1.jpg
+//   public/images/gallery/gallery-2.jpg
+//   public/images/gallery/gallery-3.jpg
+//   public/images/gallery/gallery-4.jpg
+const FALLBACK_IMAGES = [
+  { id: "fallback-1", image_url: "/images/gallery/gallery-1.jpg", sort_order: 0 },
+  { id: "fallback-2", image_url: "/images/gallery/gallery-2.jpg", sort_order: 1 },
+  { id: "fallback-3", image_url: "/images/gallery/gallery-3.jpg", sort_order: 2 },
+  { id: "fallback-4", image_url: "/images/gallery/gallery-4.jpg", sort_order: 3 },
+] as unknown as PropertyImage[];
+
 export function Gallery({
   images,
-  propertyName,
+  propertyName = "Addis Bet Properties",
 }: {
-  images: PropertyImage[];
-  propertyName: string;
+  images?: PropertyImage[];
+  propertyName?: string;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const sorted = [...images]
+  const sourceImages =
+    images && images.filter((img) => !!img.image_url).length > 0
+      ? images
+      : FALLBACK_IMAGES;
+
+  const sorted = [...sourceImages]
     .filter((img) => !!img.image_url)
     .sort((a, b) => a.sort_order - b.sort_order);
 
+  // With the fallback array above this should never be empty, but this
+  // guard stays as a last-resort safety net rather than a real exit path.
   if (sorted.length === 0) return null;
 
   const [feature, ...rest] = sorted;

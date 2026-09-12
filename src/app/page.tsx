@@ -41,13 +41,17 @@ export default async function Home() {
       <PropertyGrid properties={properties} />
       <About />
 
+      {spotlight && <Features features={spotlight.property_features} />}
+
+      {/* Gallery must always render, with or without Supabase data —
+          it falls back to local images internally when validImages is empty. */}
+      <Gallery
+        images={validImages}
+        propertyName={spotlight?.name ?? "Addis Bet Properties"}
+      />
+
       {spotlight && (
         <>
-          <Features features={spotlight.property_features} />
-          <Gallery
-            images={validImages}
-            propertyName={spotlight.name}
-          />
           <Lifestyle image={lifestyleImage} propertyName={spotlight.name} />
           <FloorPlan
             floorPlanUrl={spotlight.floor_plan_url}
