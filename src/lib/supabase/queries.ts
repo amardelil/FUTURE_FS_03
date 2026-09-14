@@ -68,6 +68,7 @@ export async function getPropertyBySlug(
 }
 
 /** Site-wide contact/social settings (single row). */
+/** Site-wide contact/social settings (single row). */
 export async function getSiteSettings() {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -77,5 +78,13 @@ export async function getSiteSettings() {
     .maybeSingle();
 
   if (error) throw error;
-  return data;
+  if (!data) return null;
+
+  // The table stores settings as key/value JSONB. Flatten `value`
+  // so consumers can read settings.phone / settings.email directly.
+  return {
+    id: data.id,
+    ...(data.value ?? {}),
+    updated_at: data.updated_at,
+  };
 }
