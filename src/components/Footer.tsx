@@ -64,9 +64,33 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
         <div>
           <p className="text-sm font-medium mb-4">Contact</p>
           <ul className="space-y-2 text-sm text-navy-light">
-            {settings?.phone && <li>{settings.phone}</li>}
-            {settings?.email && <li>{settings.email}</li>}
-            {!settings?.phone && !settings?.email && (
+            {settings?.phone && (
+              <li>
+                <a href={`tel:${settings.phone}`} className="hover:text-gold">
+                  {settings.phone}
+                </a>
+              </li>
+            )}
+            {settings?.email && (
+              <li>
+                <a href={`mailto:${settings.email}`} className="hover:text-gold">
+                  {settings.email}
+                </a>
+              </li>
+            )}
+            {settings?.whatsapp && (
+              <li>
+                <a
+                  href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gold"
+                >
+                  WhatsApp
+                </a>
+              </li>
+            )}
+            {!settings?.phone && !settings?.email && !settings?.whatsapp && (
               <li>Details coming soon</li>
             )}
           </ul>
