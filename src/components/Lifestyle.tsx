@@ -12,17 +12,13 @@ export function Lifestyle({
     <section className="section section-alt">
       <div className="max-w-content mx-auto grid md:grid-cols-2 gap-10 items-center">
         <div className="relative h-72 md:h-[28rem] rounded-card overflow-hidden shadow-soft">
-          {image?.image_url ? (
-            <Image
-              src="/images/lifestyle-1.jpg"
-              alt={propertyName}
-              fill
-              className="object-cover"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          ) : (
-            <div className="w-full h-full bg-beige" />
-          )}
+          <Image
+            src="/images/lifestyle-1.jpg"
+            alt={propertyName}
+            fill
+            className="object-cover"
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
         </div>
 
         <div>
