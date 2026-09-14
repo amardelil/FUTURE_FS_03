@@ -14,7 +14,7 @@ export function Lifestyle({
         <div className="relative h-72 md:h-[28rem] rounded-card overflow-hidden shadow-soft">
           {image?.image_url ? (
             <Image
-              src={image.image_url}
+              src="/images/lifestyle-1.jpg"
               alt={propertyName}
               fill
               className="object-cover"
