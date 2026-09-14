@@ -68,7 +68,7 @@ export default async function Home() {
       )}
 
       <ContactForm settings={settings} />
-      <FinalCTA />
+      {/* <FinalCTA /> */}
       <Footer settings={settings} />
     </>
   );
