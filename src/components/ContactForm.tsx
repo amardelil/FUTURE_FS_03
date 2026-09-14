@@ -42,7 +42,7 @@ export function ContactForm({
   }
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section section-alt">
       <div className="max-w-content mx-auto grid md:grid-cols-2 gap-10">
         <div>
           <p className="eyebrow mb-2">Get In Touch</p>
