@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-
+import PortfolioBadge from "@/components/PortfolioBadge";
 // Display serif for headings — carries the "premium" register.
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -31,8 +31,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body>{children}</body>
+<html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
+        <body>
+  {children}
+  <PortfolioBadge />
+</body>
     </html>
   );
 }
