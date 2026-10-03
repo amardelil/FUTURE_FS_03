@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import AboutDeveloper from "./DeveloperAbout";
-
+import DeveloperAbout from "./DeveloperAbout";
 /**
  * PortfolioBadge
  * ---------------------------------------------------------------------------
@@ -133,7 +132,6 @@ export default function PortfolioBadge() {
               <path d="M4 4l8 8M12 4l-8 8" />
             </svg>
           </button>
-
           <DeveloperAbout />
         </div>
       </dialog>
