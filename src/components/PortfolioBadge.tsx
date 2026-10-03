@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import DeveloperAbout from "./DeveloperAbout";
+import AboutDeveloper from "./DeveloperAbout";
+
 /**
  * PortfolioBadge
  * ---------------------------------------------------------------------------
@@ -21,6 +23,8 @@ export default function PortfolioBadge() {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  // If the photo is missing or fails to load, fall back to the initials.
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   // Lock page scrolling while the dialog is open.
   useEffect(() => {
@@ -60,11 +64,23 @@ export default function PortfolioBadge() {
           "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         ].join(" ")}
       >
+        {/* Avatar: your photo (public/amar.jpg) with a gold ring; initials as fallback */}
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#c9a84c] text-[13px] font-semibold tracking-wide text-[#1a1f36]"
+          className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#c9a84c] text-[13px] font-semibold tracking-wide text-[#1a1f36]"
         >
-          AA
+          {photoFailed ? (
+            "AA"
+          ) : (
+            <Image
+              src="/amar.jpg"
+              alt=""
+              width={72}
+              height={72}
+              className="h-full w-full rounded-full border-2 border-[#c9a84c] object-cover"
+              onError={() => setPhotoFailed(true)}
+            />
+          )}
         </span>
 
         <span className="flex flex-col text-left leading-tight">
@@ -117,6 +133,7 @@ export default function PortfolioBadge() {
               <path d="M4 4l8 8M12 4l-8 8" />
             </svg>
           </button>
+
           <DeveloperAbout />
         </div>
       </dialog>
