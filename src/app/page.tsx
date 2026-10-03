@@ -17,6 +17,7 @@ import { LocationMap } from "@/components/LocationMap";
 import { PropertyDetails } from "@/components/PropertyDetails";
 import { ContactForm } from "@/components/ContactForm";
 import { FinalCTA } from "@/components/FinalCTA";
+import { DeveloperAbout } from "@/components/DeveloperAbout";
 import { Footer } from "@/components/Footer";
 
 export default async function Home() {
@@ -66,10 +67,9 @@ export default async function Home() {
           <PropertyDetails property={spotlight} />
         </>
       )}
-
-      <ContactForm settings={settings} />
-      {/* <FinalCTA /> */}
-      <Footer settings={settings} />
+<ContactForm settings={settings} />
+<DeveloperAbout />              {/* ← add this line between ContactForm and Footer */}
+<Footer settings={settings} />
     </>
   );
 }
