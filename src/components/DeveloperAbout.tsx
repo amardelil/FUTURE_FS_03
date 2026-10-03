@@ -32,7 +32,13 @@ const LINKS = [
 ];
 
 /** Small section label, e.g. BUILT WITH */
-function Label({ children, gold = false }: { children: string; gold?: boolean }) {
+function Label({
+  children,
+  gold = false,
+}: {
+  children: string;
+  gold?: boolean;
+}) {
   return (
     <p
       className={`text-xs font-semibold uppercase tracking-[0.18em] ${
@@ -76,8 +82,8 @@ export default function DeveloperAbout() {
             Addis Bet Properties is a full-stack real estate web application
             built to demonstrate production-quality skills in modern web
             development. It&apos;s not a real estate agency — it&apos;s a
-            showcase of what&apos;s possible with Next.js, TypeScript,
-            Supabase, and Tailwind CSS.
+            showcase of what&apos;s possible with Next.js, TypeScript, Supabase,
+            and Tailwind CSS.
           </p>
 
           <p className="mt-4 text-sm leading-relaxed text-white/60">

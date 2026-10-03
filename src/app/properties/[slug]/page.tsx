@@ -59,7 +59,9 @@ export default async function PropertyDetailPage({
             <div className="flex flex-wrap gap-6 text-sm mb-6">
               <span>{property.bedrooms} Bed</span>
               <span>{property.bathrooms} Bath</span>
-              {property.building_size && <span>{property.building_size} sqm</span>}
+              {property.building_size && (
+                <span>{property.building_size} sqm</span>
+              )}
             </div>
             <p className="text-2xl text-gold font-medium">
               {formatPrice(property.price, property.currency)}

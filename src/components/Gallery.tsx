@@ -17,10 +17,10 @@ const MAX_SUPPORTING = 3;
 //   public/images/gallery/gallery-3.jpg
 //   public/images/gallery/gallery-4.jpg
 const FALLBACK_IMAGES = [
-  { id: "fallback-1", image_url: "/images/gallery/gallery-1.jpg", sort_order: 0 },
-  { id: "fallback-2", image_url: "/images/gallery/gallery-2.jpg", sort_order: 1 },
-  { id: "fallback-3", image_url: "/images/gallery/gallery-3.jpg", sort_order: 2 },
-  { id: "fallback-4", image_url: "/images/gallery/gallery-4.jpg", sort_order: 3 },
+  { id: "fallback-1", url: "/images/gallery/gallery-1.jpg", sort_order: 0 },
+  { id: "fallback-2", url: "/images/gallery/gallery-2.jpg", sort_order: 1 },
+  { id: "fallback-3", url: "/images/gallery/gallery-3.jpg", sort_order: 2 },
+  { id: "fallback-4", url: "/images/gallery/gallery-4.jpg", sort_order: 3 },
 ] as unknown as PropertyImage[];
 
 export function Gallery({
@@ -33,13 +33,13 @@ export function Gallery({
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const sourceImages =
-    images && images.filter((img) => !!img.image_url).length > 0
+    images && images.filter((img) => !!img.url).length > 0
       ? images
       : FALLBACK_IMAGES;
 
   const sorted = [...sourceImages]
-    .filter((img) => !!img.image_url)
-    .sort((a, b) => a.sort_order - b.sort_order);
+    .filter((img) => !!img.url)
+    .sort((a, b) => a.display_order - b.display_order);
 
   // With the fallback array above this should never be empty, but this
   // guard stays as a last-resort safety net rather than a real exit path.
@@ -50,7 +50,7 @@ export function Gallery({
   const overflowCount = sorted.length - 1 - supporting.length;
 
   const lightboxImages = sorted.map((img, i) => ({
-    url: img.image_url,
+    url: img.url,
     alt: `${propertyName} — photo ${i + 1}`,
   }));
 
@@ -68,7 +68,7 @@ export function Gallery({
             className="img-zoom relative w-[62%] h-full rounded-card overflow-hidden shrink-0"
           >
             <Image
-              src={feature.image_url}
+              src={feature.url}
               alt={propertyName}
               fill
               className="object-cover"
@@ -89,7 +89,7 @@ export function Gallery({
                     className="img-zoom relative flex-1 min-h-0 rounded-card overflow-hidden"
                   >
                     <Image
-                      src={img.image_url}
+                      src={img.url}
                       alt={propertyName}
                       fill
                       className="object-cover"
@@ -115,7 +115,7 @@ export function Gallery({
             className="img-zoom relative w-full aspect-[4/3] rounded-card overflow-hidden"
           >
             <Image
-              src={feature.image_url}
+              src={feature.url}
               alt={propertyName}
               fill
               className="object-cover"
@@ -136,7 +136,7 @@ export function Gallery({
                     className="img-zoom relative flex-1 aspect-square rounded-card overflow-hidden"
                   >
                     <Image
-                      src={img.image_url}
+                      src={img.url}
                       alt={propertyName}
                       fill
                       className="object-cover"

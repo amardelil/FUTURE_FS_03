@@ -45,7 +45,7 @@ export async function getFeaturedProperty(): Promise<PropertyWithRelations | nul
   if (candidates.length === 0) return null;
 
   const withImages = candidates.find(
-    (p) => (p.property_images?.length ?? 0) > 0
+    (p) => (p.property_images?.length ?? 0) > 0,
   );
 
   return withImages ?? candidates[0];
@@ -53,7 +53,7 @@ export async function getFeaturedProperty(): Promise<PropertyWithRelations | nul
 
 /** A single published property by its URL slug. */
 export async function getPropertyBySlug(
-  slug: string
+  slug: string,
 ): Promise<PropertyWithRelations | null> {
   const supabase = await createClient();
   const { data, error } = await supabase

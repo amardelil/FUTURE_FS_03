@@ -1,11 +1,8 @@
 import Image from "next/image";
-import type { PropertyImage } from "@/types/property";
 
 export function Lifestyle({
-  image,
   propertyName,
 }: {
-  image: PropertyImage | null;
   propertyName: string;
 }) {
   return (
@@ -27,10 +24,10 @@ export function Lifestyle({
             Come home to quiet, light-filled rooms
           </h2>
           <p className="text-navy-light max-w-md">
-            Mornings begin with soft light through wide windows. Evenings
-            wind down on a private balcony overlooking the city. This is
-            what living well in Addis Ababa feels like — considered spaces,
-            unhurried pace, room to breathe.
+            Mornings begin with soft light through wide windows. Evenings wind
+            down on a private balcony overlooking the city. This is what living
+            well in Addis Ababa feels like — considered spaces, unhurried pace,
+            room to breathe.
           </p>
         </div>
       </div>

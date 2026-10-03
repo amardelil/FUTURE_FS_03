@@ -21,8 +21,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Addis Bet Properties",
-  description:
-    "Premium real estate in Addis Ababa, Ethiopia.",
+  description: "Premium real estate in Addis Ababa, Ethiopia.",
 };
 
 export default function RootLayout({
@@ -31,11 +30,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-<html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
-        <body>
-  {children}
-  <PortfolioBadge />
-</body>
+<html
+  lang="en"
+  className={`${inter.variable} ${fraunces.variable} scroll-smooth`}
+  data-scroll-behavior="smooth"
+>      <body>
+        {children}
+        <PortfolioBadge />
+      </body>
     </html>
   );
 }

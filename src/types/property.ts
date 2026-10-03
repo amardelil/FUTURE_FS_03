@@ -30,6 +30,8 @@ export interface Property {
 
   hero_image_url: string | null;
   floor_plan_url: string | null;
+  featured_image_url: string | null;
+  card_image_url: string | null;
 
   is_featured: boolean;
   is_published: boolean;
@@ -72,4 +74,3 @@ export interface PropertyWithRelations extends Property {
   property_images: PropertyImage[];
   property_features: PropertyFeature[];
 }
-

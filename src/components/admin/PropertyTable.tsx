@@ -49,7 +49,7 @@ export function PropertyTable({
 
   async function handleDelete(p: PropertyWithRelations) {
     const confirmed = window.confirm(
-      `Delete "${p.name}"? This also removes its images and features. This can't be undone.`
+      `Delete "${p.name}"? This also removes its images and features. This can't be undone.`,
     );
     if (!confirmed) return;
 
@@ -93,7 +93,9 @@ export function PropertyTable({
                   <p className="font-medium">{p.name}</p>
                   <p className="text-xs text-navy-light">{p.location}</p>
                 </td>
-                <td className="px-4 py-3">{formatPrice(p.price, p.currency)}</td>
+                <td className="px-4 py-3">
+                  {formatPrice(p.price, p.currency)}
+                </td>
                 <td className="px-4 py-3">
                   <button
                     disabled={busyId === p.id}

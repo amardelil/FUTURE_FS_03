@@ -50,7 +50,7 @@ export function ImageUploader({
           .from("property_images")
           .insert({
             property_id: propertyId,
-            url: publicUrl,           // ✅ CORRECT
+            url: publicUrl, // ✅ CORRECT
             display_order: nextOrder, // ✅ CORRECT
           });
         if (insertError) throw insertError;
@@ -97,7 +97,9 @@ export function ImageUploader({
   }
 
   async function handleMove(image: PropertyImage, direction: -1 | 1) {
-    const sorted = [...images].sort((a, b) => a.display_order - b.display_order);
+    const sorted = [...images].sort(
+      (a, b) => a.display_order - b.display_order,
+    );
     const idx = sorted.findIndex((i) => i.id === image.id);
     const swapWith = sorted[idx + direction];
     if (!swapWith) return;
@@ -123,7 +125,9 @@ export function ImageUploader({
     router.refresh();
   }
 
-  const sortedImages = [...images].sort((a, b) => a.display_order - b.display_order);
+  const sortedImages = [...images].sort(
+    (a, b) => a.display_order - b.display_order,
+  );
 
   return (
     <div>
@@ -191,7 +195,9 @@ export function ImageUploader({
                       ↑
                     </button>
                     <button
-                      disabled={busyId === img.id || idx === sortedImages.length - 1}
+                      disabled={
+                        busyId === img.id || idx === sortedImages.length - 1
+                      }
                       onClick={() => handleMove(img, 1)}
                       className="text-xs text-navy-light disabled:opacity-30"
                       aria-label="Move later"

@@ -28,20 +28,20 @@ export function Navbar() {
 
         <nav className="hidden lg:flex items-center gap-8 text-sm">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="text-navy hover:text-gold transition-colors"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden lg:block">
-          <a href="/#contact" className="btn-primary">
+          <Link href="/#contact" className="btn-primary">
             Get In Touch
-          </a>
+          </Link>
         </div>
 
         <button
@@ -73,18 +73,22 @@ export function Navbar() {
       {open && (
         <nav className="lg:hidden border-t border-line bg-cream px-6 py-4 flex flex-col gap-4">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
               className="text-navy text-sm"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
-          <a href="/#contact" className="btn-primary w-full" onClick={() => setOpen(false)}>
+          <Link
+            href="/#contact"
+            className="btn-primary w-full"
+            onClick={() => setOpen(false)}
+          >
             Get In Touch
-          </a>
+          </Link>
         </nav>
       )}
     </header>

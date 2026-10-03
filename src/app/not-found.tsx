@@ -8,8 +8,8 @@ export default function NotFound() {
         This page doesn&apos;t exist
       </h1>
       <p className="text-navy-light max-w-sm mb-8">
-        The property or page you&apos;re looking for may have been moved or
-        is no longer available.
+        The property or page you&apos;re looking for may have been moved or is
+        no longer available.
       </p>
       <Link href="/" className="btn-primary">
         Back to homepage

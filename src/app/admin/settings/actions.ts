@@ -32,7 +32,7 @@ async function requireAuthenticatedUser() {
 }
 
 export async function createAdminUser(
-  formData: FormData
+  formData: FormData,
 ): Promise<ActionResult> {
   await requireAuthenticatedUser();
 
@@ -81,7 +81,7 @@ export async function listAdminUsers(): Promise<AdminUserSummary[]> {
     }))
     .sort(
       (a, b) =>
-        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
     );
 }
 

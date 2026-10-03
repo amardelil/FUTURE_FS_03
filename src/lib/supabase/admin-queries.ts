@@ -20,7 +20,7 @@ export async function getAllPropertiesForAdmin(): Promise<
 
 /** A single property by id, published or not — for the edit page. */
 export async function getPropertyByIdForAdmin(
-  id: string
+  id: string,
 ): Promise<PropertyWithRelations | null> {
   const supabase = await createClient();
   const { data, error } = await supabase

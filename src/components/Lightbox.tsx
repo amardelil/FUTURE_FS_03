@@ -16,11 +16,11 @@ export function Lightbox({
 }) {
   const goPrev = useCallback(
     () => onNavigate((index - 1 + images.length) % images.length),
-    [index, images.length, onNavigate]
+    [index, images.length, onNavigate],
   );
   const goNext = useCallback(
     () => onNavigate((index + 1) % images.length),
-    [index, images.length, onNavigate]
+    [index, images.length, onNavigate],
   );
 
   useEffect(() => {
@@ -50,7 +50,12 @@ export function Lightbox({
         className="absolute top-5 right-5 text-white/80 hover:text-white"
       >
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path
+            d="M6 6l12 12M18 6L6 18"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
         </svg>
       </button>
 
@@ -64,7 +69,13 @@ export function Lightbox({
           className="absolute left-4 md:left-8 text-white/80 hover:text-white"
         >
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-            <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M15 6l-6 6 6 6"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
       )}
@@ -92,7 +103,13 @@ export function Lightbox({
           className="absolute right-4 md:right-8 text-white/80 hover:text-white"
         >
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-            <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M9 6l6 6-6 6"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
       )}

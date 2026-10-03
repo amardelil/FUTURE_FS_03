@@ -50,7 +50,7 @@ create index if not exists properties_published_idx on public.properties (is_pub
 create table if not exists public.property_images (
   id            uuid primary key default gen_random_uuid(),
   property_id   uuid not null references public.properties (id) on delete cascade,
-  image_url     text not null,
+  url     text not null,
   sort_order    int not null default 0,
   created_at    timestamptz not null default now()
 );

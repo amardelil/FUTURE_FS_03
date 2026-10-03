@@ -89,7 +89,8 @@ function PasswordSection({ currentUserEmail }: { currentUserEmail: string }) {
 
         <div>
           <label className="block text-sm font-medium mb-1">
-            Current password <span className="text-navy-light font-normal">(optional)</span>
+            Current password{" "}
+            <span className="text-navy-light font-normal">(optional)</span>
           </label>
           <input
             type="password"
@@ -102,7 +103,9 @@ function PasswordSection({ currentUserEmail }: { currentUserEmail: string }) {
 
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium mb-1">New password</label>
+            <label className="block text-sm font-medium mb-1">
+              New password
+            </label>
             <input
               type="password"
               value={newPassword}
@@ -112,7 +115,9 @@ function PasswordSection({ currentUserEmail }: { currentUserEmail: string }) {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Confirm new password</label>
+            <label className="block text-sm font-medium mb-1">
+              Confirm new password
+            </label>
             <input
               type="password"
               value={confirmPassword}
@@ -269,8 +274,12 @@ function AdminUsersList({
                     <span className="ml-2 text-xs text-navy-light">(you)</span>
                   )}
                 </td>
-                <td className="py-3 pr-4 text-navy-light">{formatDate(u.created_at)}</td>
-                <td className="py-3 pr-4 text-navy-light">{formatDate(u.last_sign_in_at)}</td>
+                <td className="py-3 pr-4 text-navy-light">
+                  {formatDate(u.created_at)}
+                </td>
+                <td className="py-3 pr-4 text-navy-light">
+                  {formatDate(u.last_sign_in_at)}
+                </td>
                 <td className="py-3 text-right">
                   <button
                     disabled={busyId === u.id || u.id === currentUserId}

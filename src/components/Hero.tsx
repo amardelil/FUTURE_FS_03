@@ -1,3 +1,4 @@
+import Link from "next/link";
 export function Hero() {
   return (
     <section
@@ -34,10 +35,12 @@ export function Hero() {
             to family residences, curated for quality and lasting value.
           </p>
           <div className="flex flex-wrap gap-4">
-            <a href="/#properties" className="btn-primary">Explore Properties</a>
-            <a href="/#contact" className="inline-block border border-white/60 text-white font-medium px-6 py-3 rounded-btn hover:bg-white/10 transition-all">
-              Contact Agent
-            </a>
+           <Link href="/#properties" className="btn-primary">
+  Explore Properties
+</Link>
+<Link href="/#contact" className="btn-secondary">
+  Contact Agent
+</Link>
           </div>
         </div>
       </div>

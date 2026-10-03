@@ -20,22 +20,32 @@ export default async function DbCheckPage() {
 
   return (
     <main style={{ padding: "3rem", fontFamily: "monospace", fontSize: 14 }}>
-      <h1 style={{ fontSize: 20, marginBottom: 16 }}>Supabase connection check</h1>
+      <h1 style={{ fontSize: 20, marginBottom: 16 }}>
+        Supabase connection check
+      </h1>
 
       <p>Env vars present: {envOk ? "✅ yes" : "❌ no — check .env.local"}</p>
 
       <p style={{ marginTop: 12 }}>
-        properties table: {propertiesError ? "❌ " + propertiesError.message : `✅ reachable (${propertiesCount ?? 0} rows)`}
+        properties table:{" "}
+        {propertiesError
+          ? "❌ " + propertiesError.message
+          : `✅ reachable (${propertiesCount ?? 0} rows)`}
       </p>
 
       <p style={{ marginTop: 12 }}>
-        site_settings table: {settingsError ? "❌ " + settingsError.message : settings ? "✅ reachable (row found)" : "⚠️ reachable but no row — did migration 0001 run?"}
+        site_settings table:{" "}
+        {settingsError
+          ? "❌ " + settingsError.message
+          : settings
+            ? "✅ reachable (row found)"
+            : "⚠️ reachable but no row — did migration 0001 run?"}
       </p>
 
       <p style={{ marginTop: 24, color: "#666" }}>
-        If everything above is green, Phase 3 is verified. Delete this
-        page (src/app/db-check) whenever you like — it&apos;s not part
-        of the final site.
+        If everything above is green, Phase 3 is verified. Delete this page
+        (src/app/db-check) whenever you like — it&apos;s not part of the final
+        site.
       </p>
     </main>
   );

@@ -19,27 +19,27 @@ export function FeaturedProperty({
 
         <div className="grid md:grid-cols-2 gap-8 items-center">
           <div className="relative h-72 md:h-96 rounded-card overflow-hidden shadow-soft">
-           {property.featured_image_url ? (
-  <Image
-    src={property.featured_image_url}
-    alt={property.name}
-    fill
-    className="object-cover"
-    sizes="(min-width: 768px) 50vw, 100vw"
-  />
-) : property.hero_image_url ? (
-  <Image
-    src={property.hero_image_url}
-    alt={property.name}
-    fill
-    className="object-cover"
-    sizes="(min-width: 768px) 50vw, 100vw"
-  />
-) : (
-  <div className="w-full h-full bg-beige flex items-center justify-center text-navy-light text-sm">
-    No photo yet
-  </div>
-)}
+            {property.featured_image_url ? (
+              <Image
+                src={property.featured_image_url}
+                alt={property.name}
+                fill
+                className="object-cover"
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            ) : property.hero_image_url ? (
+              <Image
+                src={property.hero_image_url}
+                alt={property.name}
+                fill
+                className="object-cover"
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            ) : (
+              <div className="w-full h-full bg-beige flex items-center justify-center text-navy-light text-sm">
+                No photo yet
+              </div>
+            )}
           </div>
 
           <div>
@@ -49,7 +49,9 @@ export function FeaturedProperty({
             <div className="flex flex-wrap gap-6 text-sm mb-8">
               <span>{property.bedrooms} Bedrooms</span>
               <span>{property.bathrooms} Bathrooms</span>
-              {property.building_size && <span>{property.building_size} sqm</span>}
+              {property.building_size && (
+                <span>{property.building_size} sqm</span>
+              )}
             </div>
 
             <p className="text-2xl text-gold font-medium mb-6">

@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import Image from "next/image";
 
 export function About() {
@@ -25,20 +25,19 @@ export function About() {
           </h2>
           <p className="text-navy-light mb-6">
             Addis Bet Properties connects discerning buyers and renters with
-            exceptional homes across Addis Ababa. From modern villas in Bole
-            to family residences in quieter neighborhoods, every listing on
-            this site is personally reviewed for quality, location, and
-            long-term value.
+            exceptional homes across Addis Ababa. From modern villas in Bole to
+            family residences in quieter neighborhoods, every listing on this
+            site is personally reviewed for quality, location, and long-term
+            value.
           </p>
           <p className="text-navy-light mb-8">
-            Our mission is simple: make finding a home in Addis Ababa feel
-            as premium as the properties themselves — transparent pricing,
-            honest descriptions, and a team that&apos;s reachable when it
-            matters.
+            Our mission is simple: make finding a home in Addis Ababa feel as
+            premium as the properties themselves — transparent pricing, honest
+            descriptions, and a team that&apos;s reachable when it matters.
           </p>
-          <a href="/#contact" className="btn-primary">
-            More About Us
-          </a>
+          <Link href="/#contact" className="btn-primary">
+  More About Us
+</Link>
         </div>
       </div>
     </section>

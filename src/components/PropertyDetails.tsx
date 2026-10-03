@@ -20,7 +20,10 @@ export function PropertyDetails({ property }: { property: Property }) {
       "Building Size",
       property.building_size ? `${property.building_size} sqm` : "—",
     ],
-    ["Parking", property.parking_spaces ? String(property.parking_spaces) : "—"],
+    [
+      "Parking",
+      property.parking_spaces ? String(property.parking_spaces) : "—",
+    ],
     ["Year Built", property.year_built ? String(property.year_built) : "—"],
     ["Location", property.location],
   ];

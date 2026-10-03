@@ -40,7 +40,9 @@ export function LocationMap({
 
           <div>
             <p className="font-medium mb-1">{location}</p>
-            <p className="text-sm text-navy-light mb-6">Addis Ababa, Ethiopia</p>
+            <p className="text-sm text-navy-light mb-6">
+              Addis Ababa, Ethiopia
+            </p>
 
             {neighborhoodDescription && (
               <>
@@ -53,8 +55,8 @@ export function LocationMap({
 
             <p className="text-sm font-medium mb-2">Getting there</p>
             <p className="text-sm text-navy-light">
-              Easily reachable by taxi, ride-hailing apps, and major bus
-              routes serving central Addis Ababa.
+              Easily reachable by taxi, ride-hailing apps, and major bus routes
+              serving central Addis Ababa.
             </p>
           </div>
         </div>

@@ -42,7 +42,7 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
                     >
                       {label}
                     </a>
-                  )
+                  ),
               )}
             </div>
           )}
@@ -73,7 +73,10 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
             )}
             {settings?.email && (
               <li>
-                <a href={`mailto:${settings.email}`} className="hover:text-gold">
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="hover:text-gold"
+                >
                   {settings.email}
                 </a>
               </li>

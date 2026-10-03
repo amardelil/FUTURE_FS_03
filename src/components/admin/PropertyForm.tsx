@@ -26,8 +26,8 @@ type FormState = {
   longitude: string;
   is_featured: boolean;
   is_published: boolean;
-  featured_image_url: string;  // ✅ NEW
-  card_image_url: string;      // ✅ NEW
+  featured_image_url: string; // ✅ NEW
+  card_image_url: string; // ✅ NEW
 };
 
 function toFormState(p?: Property | null): FormState {
@@ -51,18 +51,14 @@ function toFormState(p?: Property | null): FormState {
     longitude: p?.longitude?.toString() ?? "",
     is_featured: p?.is_featured ?? false,
     is_published: p?.is_published ?? false,
-    featured_image_url: p?.featured_image_url ?? "",  // ✅ NEW
-    card_image_url: p?.card_image_url ?? "",          // ✅ NEW
+    featured_image_url: p?.featured_image_url ?? "", // ✅ NEW
+    card_image_url: p?.card_image_url ?? "", // ✅ NEW
   };
 }
 
 const numOrNull = (v: string) => (v.trim() === "" ? null : Number(v));
 
-export function PropertyForm({
-  property,
-}: {
-  property?: Property | null;
-}) {
+export function PropertyForm({ property }: { property?: Property | null }) {
   const router = useRouter();
   const isEdit = !!property;
   const [form, setForm] = useState<FormState>(toFormState(property));
@@ -117,8 +113,8 @@ export function PropertyForm({
       longitude: numOrNull(form.longitude),
       is_featured: form.is_featured,
       is_published: form.is_published,
-      featured_image_url: form.featured_image_url.trim() || null,  // ✅ NEW
-      card_image_url: form.card_image_url.trim() || null,          // ✅ NEW
+      featured_image_url: form.featured_image_url.trim() || null, // ✅ NEW
+      card_image_url: form.card_image_url.trim() || null, // ✅ NEW
     };
 
     if (isEdit && property) {
@@ -276,9 +272,7 @@ export function PropertyForm({
           </label>
           <input
             value={form.neighborhood_description}
-            onChange={(e) =>
-              update("neighborhood_description", e.target.value)
-            }
+            onChange={(e) => update("neighborhood_description", e.target.value)}
             className="w-full border border-line rounded-btn px-3 py-2 text-sm focus:outline-none focus:border-gold"
           />
         </div>
@@ -318,7 +312,8 @@ export function PropertyForm({
             className="w-full border border-line rounded-btn px-3 py-2 text-sm focus:outline-none focus:border-gold"
           />
           <p className="text-xs text-navy-light mt-1">
-            This image appears in the <strong>Featured Property</strong> section.
+            This image appears in the <strong>Featured Property</strong>{" "}
+            section.
           </p>
         </div>
         <div>
@@ -333,7 +328,8 @@ export function PropertyForm({
             className="w-full border border-line rounded-btn px-3 py-2 text-sm focus:outline-none focus:border-gold"
           />
           <p className="text-xs text-navy-light mt-1">
-            This image appears on the <strong>Property Card</strong> in the grid.
+            This image appears on the <strong>Property Card</strong> in the
+            grid.
           </p>
         </div>
       </fieldset>

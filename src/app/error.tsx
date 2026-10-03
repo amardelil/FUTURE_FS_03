@@ -13,8 +13,8 @@ export default function Error({
         We hit a snag loading this page
       </h1>
       <p className="text-navy-light max-w-sm mb-8">
-        Please try again — if it keeps happening, it&apos;s worth checking
-        the Supabase connection.
+        Please try again — if it keeps happening, it&apos;s worth checking the
+        Supabase connection.
       </p>
       <button onClick={() => reset()} className="btn-primary">
         Try again

@@ -16,7 +16,6 @@ import { FloorPlan } from "@/components/FloorPlan";
 import { LocationMap } from "@/components/LocationMap";
 import { PropertyDetails } from "@/components/PropertyDetails";
 import { ContactForm } from "@/components/ContactForm";
-import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 
 export default async function Home() {
@@ -31,28 +30,23 @@ export default async function Home() {
   const validImages =
     spotlight?.property_images?.filter((img) => !!img.url) ?? [];
 
-  const lifestyleImage = validImages[1] ?? validImages[0] ?? null;
-
   return (
     <>
       <Navbar />
-      <Hero />  {/* ✅ No property prop */}
+      <Hero /> {/* ✅ No property prop */}
       <FeaturedProperty property={featured} />
       <PropertyGrid properties={properties} />
       <About />
-
       {spotlight && <Features features={spotlight.property_features} />}
-
       {/* Gallery must always render, with or without Supabase data —
           it falls back to local images internally when validImages is empty. */}
       <Gallery
         images={validImages}
         propertyName={spotlight?.name ?? "Addis Bet Properties"}
       />
-
       {spotlight && (
         <>
-          <Lifestyle image={lifestyleImage} propertyName={spotlight.name} />
+<Lifestyle propertyName={spotlight.name} />
           <FloorPlan
             floorPlanUrl={spotlight.floor_plan_url}
             propertyName={spotlight.name}
@@ -66,8 +60,8 @@ export default async function Home() {
           <PropertyDetails property={spotlight} />
         </>
       )}
-<ContactForm settings={settings} />
-<Footer settings={settings} />
+      <ContactForm settings={settings} />
+      <Footer settings={settings} />
     </>
   );
 }

@@ -93,8 +93,8 @@ export function FloorPlanUploader({
         </div>
       ) : (
         <p className="text-sm text-navy-light mb-3">
-          No floor plan uploaded. This section stays hidden on the public
-          page until one is added.
+          No floor plan uploaded. This section stays hidden on the public page
+          until one is added.
         </p>
       )}
 
@@ -102,8 +102,8 @@ export function FloorPlanUploader({
         {uploading
           ? "Uploading..."
           : floorPlanUrl
-          ? "Replace floor plan"
-          : "Upload floor plan"}
+            ? "Replace floor plan"
+            : "Upload floor plan"}
         <input
           type="file"
           accept="image/*,.pdf"
